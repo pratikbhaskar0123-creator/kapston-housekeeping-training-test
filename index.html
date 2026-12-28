@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b46">
+<title>Kapston | Housekeeping Training Test</title>
+<style>
+:root{--navy:#102b46;--blue:#1769aa;--gold:#f2b84b;--bg:#f3f6fa;--ink:#172536;--muted:#637386;--line:#dce4ed;--green:#168451;--red:#c43d3d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{background:linear-gradient(135deg,#102b46,#185d8c);color:#fff;padding:26px 18px 30px;text-align:center}
+.brand{font-size:12px;letter-spacing:2px;color:#f6ca72;font-weight:800}.logo{width:58px;height:58px;border:2px solid #f6ca72;border-radius:16px;display:grid;place-items:center;margin:12px auto;font-size:25px;font-weight:900}
+h1{font-size:25px;margin:8px 0 5px}header p{margin:0;color:#d8e7f4;font-size:14px}
+.wrap{max-width:720px;margin:-15px auto 35px;padding:0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:19px;margin-bottom:14px;box-shadow:0 5px 18px #102b460c}
+h2{font-size:18px;margin:0 0 14px;color:var(--navy)}.sub{color:var(--muted);font-size:13px;margin-top:-7px}
+label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}
+input,select{width:100%;padding:13px;border:1px solid #cbd6e2;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.pill{background:#edf4fb;color:#1a5a8c;border-radius:30px;padding:7px 10px;font-size:12px;font-weight:700}
+button{border:0;border-radius:11px;padding:14px 16px;font:700 15px inherit;cursor:pointer}
+.primary{background:var(--gold);color:#18283a;width:100%;margin-top:16px}.secondary{background:#eaf1f8;color:var(--navy);width:100%;margin-top:9px}
+.qtop{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:700}
+.progress{height:7px;background:#e8eef4;border-radius:20px;overflow:hidden;margin:12px 0 18px}.bar{height:100%;background:var(--gold);width:0;transition:.2s}
+.question{font-size:17px;line-height:1.55;font-weight:750;margin:12px 0}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);padding:12px;border-radius:11px;margin:9px 0;cursor:pointer;font-size:14px;line-height:1.45}
+.opt:has(input:checked){border-color:var(--blue);background:#eff7ff}.opt input{width:auto;margin:3px 0 0;accent-color:var(--blue)}
+.opt.correct{border-color:#168451;background:#eaf8f0;color:#11653e}.opt.wrong{border-color:#c43d3d;background:#fff0ef}.opt:has(input:disabled){cursor:default}.opt input:disabled{opacity:1}.tick{margin-left:auto;color:#168451;font-weight:900;font-size:18px}.feedback{padding:11px 13px;border-radius:10px;margin:12px 0;font-size:13px;line-height:1.5;background:#eaf8f0;color:#11653e}.feedback.bad{background:#fff0ef;color:#a52f2f}
+.actions{display:flex;gap:9px}.actions button{flex:1}.hide{display:none!important}
+.result{text-align:center}.score{font-size:48px;font-weight:900;color:var(--navy);margin:7px}.status{font-weight:800;padding:7px 13px;border-radius:30px;display:inline-block;background:#e8f7ef;color:var(--green)}.fail{background:#fff0ef;color:var(--red)}
+.summary{background:#f5f8fb;border-radius:12px;padding:13px;text-align:left;margin-top:15px;font-size:14px;line-height:1.7}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:15px}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+@media(max-width:480px){.grid{grid-template-columns:1fr}h1{font-size:22px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">KAPSTON SERVICE LIMITED</div>
+ <div class="logo">K</div>
+ <h1>Housekeeping Training & Supervisor Assessment</h1>
+ <p>कौशल • सुरक्षा • सफाई की गुणवत्ता</p>
+</header>
+<main class="wrap">
+<section class="card" id="intro">
+ <h2>कर्मचारी की जानकारी</h2>
+ <p class="sub">टेस्ट शुरू करने से पहले अपनी जानकारी भरें।</p>
+ <label for="name">कर्मचारी का पूरा नाम *</label><input id="name" placeholder="अपना नाम लिखें" autocomplete="name">
+ <div class="grid">
+  <div><label for="emp">Employee ID</label><input id="emp" placeholder="Employee ID (यदि हो)"></div>
+  <div><label for="role">आपकी भूमिका *</label><select id="role"><option value="">चुनें</option><option>HK Maid</option><option>HK Boy</option><option>HK Supervisor</option></select></div>
+ </div>
+ <label for="shift">Shift</label><select id="shift"><option value="">चुनें</option><option>A Shift</option><option>B Shift</option><option>Night Shift</option></select>
+ <div class="pills"><span class="pill" id="questionCount">15 सवाल (Staff) / 50 सवाल (Supervisor)</span><span class="pill">समय: लगभग 10–25 मिनट</span><span class="pill">पासिंग: 70%</span></div>
+ <button class="primary" onclick="startTest()">START TEST / टेस्ट शुरू करें</button>
+ <p class="small">निर्देश: हर सवाल ध्यान से पढ़ें। Single-choice में विकल्प चुनते ही जवाब लॉक होगा। Multi-select में सभी विकल्प चुनकर “जवाब जांचें” दबाएं; उसके बाद जवाब लॉक होगा। गलत जवाब पर सही विकल्प हरे टिक (✓) से दिखेगा। टेस्ट जमा करने के बाद रिजल्ट WhatsApp पर भेजें।</p>
+</section>
+<section class="card hide" id="quiz">
+ <div class="qtop"><span id="counter">सवाल 1 / 15</span><span id="answered">0 जवाब दिए</span></div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div id="questionArea"></div>
+ <div id="feedbackArea"></div>
+ <div class="actions"><button class="secondary" id="prev" onclick="move(-1)">पिछला</button><button class="primary" id="next" onclick="move(1)">अगला सवाल</button></div>
+ <button class="primary hide" id="finish" onclick="finishTest()">टेस्ट जमा करें</button>
+</section>
+<section class="card hide result" id="result">
+ <h2>आपका टेस्ट रिजल्ट</h2>
+ <div class="score" id="score">0%</div>
+ <span class="status" id="status">PASS</span>
+ <div class="summary" id="details"></div>
+ <button class="primary" onclick="shareResult()">WhatsApp पर रिजल्ट भेजें</button>
+ <button class="secondary" onclick="location.reload()">नया टेस्ट शुरू करें</button>
+ <p class="small">रिजल्ट भेजने के लिए WhatsApp खुलेगा। सही Supervisor/Staff Group चुनकर Send दबाएं।</p>
+</section>
+<footer>Kapston Service Limited • Housekeeping Staff Training</footer>
+</main>
+<script>
+const staffQuestions=[
+{q:"SOP का पूरा नाम क्या है?",o:["Safety Operating Process","Standard Operating Procedure","Staff Operation Plan","Standard Office Policy"],a:1,why:"SOP का अर्थ काम करने की तय और सही प्रक्रिया है।"},
+{q:"MSDS में मुख्य रूप से किसकी जानकारी होती है?",o:["Staff Attendance","Salary Details","Chemical Safety","Duty Roster"],a:2,why:"MSDS में केमिकल के खतरे, बचाव, PPE और प्राथमिक उपचार की जानकारी होती है।"},
+{q:"PPE का इस्तेमाल क्यों किया जाता है?",o:["काम जल्दी खत्म करने के लिए","व्यक्तिगत सुरक्षा के लिए","यूनिफॉर्म सुंदर बनाने के लिए","Attendance लगाने के लिए"],a:1,why:"PPE कर्मचारी को काम के दौरान संभावित खतरों से बचाता है।"},
+{q:"बिना अनुमति और सुरक्षा जानकारी के अलग-अलग केमिकल मिलाना सुरक्षित है।",o:["सही","गलत"],a:1,why:"केमिकल मिलाने से खतरनाक प्रतिक्रिया या जहरीली गैस बन सकती है।"},
+{q:"Wet Floor Sign कब लगाना चाहिए?",o:["फर्श गीला होने पर","केवल ऑफिस बंद होने पर","केवल रविवार को","सिर्फ मशीन खराब होने पर"],a:0,why:"यह लोगों को फिसलने के खतरे की चेतावनी देता है।"},
+{q:"Washroom Cleaning के दौरान किन बातों का ध्यान रखना चाहिए? (सभी सही विकल्प चुनें)",o:["निर्धारित PPE पहनना","चेतावनी संकेत लगाना","अलग क्षेत्रों के निर्धारित उपकरण इस्तेमाल करना","सभी केमिकल एक साथ मिलाना"],a:[0,1,2],multi:true,why:"PPE, चेतावनी संकेत और सही उपकरण सुरक्षा व स्वच्छता बनाए रखते हैं।"},
+{q:"Dilution का मतलब क्या होता है?",o:["केमिकल को गर्म करना","निर्धारित मात्रा में पानी मिलाना","केमिकल को फेंकना","बिना माप इस्तेमाल करना"],a:1,why:"Dilution में निर्माता/कंपनी के निर्देश के अनुसार सही अनुपात में पानी मिलाया जाता है।"},
+{q:"सामान्य Dry Vacuum Cleaner का उपयोग किसलिए होता है?",o:["सूखी धूल और गंदगी हटाने के लिए","दीवार रंगने के लिए","केमिकल मिलाने के लिए","फर्श पॉलिश करने के लिए"],a:0,why:"Dry Vacuum सूखी धूल और गंदगी हटाने के लिए बनाया जाता है।"},
+{q:"6S में Safety का क्या अर्थ है?",o:["काम जल्दी करना","कार्यस्थल को सुरक्षित रखना","सामान छिपाना","बिना PPE काम करना"],a:1,why:"Safety का उद्देश्य खतरों और दुर्घटनाओं को रोकना है।"},
+{q:"Supervisor की जिम्मेदारी में क्या शामिल है?",o:["केवल Attendance","Staff Management, Safety और Quality Inspection","केवल छुट्टी देना","बिना जांच काम पूरा मानना"],a:1,why:"Supervisor टीम, सुरक्षा, काम के बंटवारे और सफाई की गुणवत्ता की निगरानी करता है।"},
+{q:"केमिकल आंख में चला जाए तो सबसे पहले क्या करना चाहिए?",o:["आंख रगड़ना","तुरंत साफ बहते पानी से धोना और MSDS के अनुसार मदद लेना","कुछ देर इंतजार करना","दूसरा केमिकल डालना"],a:1,why:"आंख को तुरंत साफ बहते पानी से धोएं और MSDS/मेडिकल निर्देशों के अनुसार सहायता लें।"},
+{q:"Cross Contamination का मतलब क्या है?",o:["एक जगह से दूसरी जगह कीटाणु/गंदगी फैलना","फर्श सूखना","कचरा तौलना","मशीन चार्ज करना"],a:0,why:"गलत उपकरण या सफाई तरीके से कीटाणु और गंदगी दूसरी सतहों तक फैल सकते हैं।"},
+{q:"Chemical Spill होने पर क्या करना चाहिए?",o:["बिना PPE तुरंत हाथ से साफ करना","जगह सुरक्षित करना, लोगों को दूर रखना और निर्धारित Spill Procedure अपनाना","पानी डालकर छोड़ देना","छिपा देना"],a:1,why:"पहले क्षेत्र सुरक्षित करें, अनधिकृत लोगों को दूर रखें और प्रशिक्षित प्रक्रिया/MSDS का पालन करें।"},
+{q:"Cleaning Checklist का मुख्य उद्देश्य क्या है?",o:["काम और जांच का रिकॉर्ड रखना","केवल छुट्टी दर्ज करना","Salary बनाना","केमिकल स्टोर करना"],a:0,why:"Checklist से काम पूरा होने और निरीक्षण का रिकॉर्ड रहता है।"},
+{q:"मशीन में खराबी दिखने पर क्या करना चाहिए?",o:["उसे लगातार चलाना","खुद से वायर खोलना","मशीन बंद करके इस्तेमाल रोकना और Supervisor को बताना","खराबी छिपाना"],a:2,why:"खराब मशीन चलाना जोखिम भरा है। उसे बंद करें और अधिकृत व्यक्ति को सूचना दें।"}
+];
+// Supervisor assessment: 50 advanced, scenario-based questions.
+const supervisorQuestions = [
+["किसी फ्लोर पर बार-बार एक ही सफाई शिकायत आती है। Supervisor का सबसे सही पहला कदम क्या होगा?",["कर्मचारी को तुरंत बदल देना","शिकायत का पैटर्न, समय, स्थान और कारण की जांच करना","शिकायत को बंद दिखाना","सिर्फ अतिरिक्त स्टाफ लगा देना"],1,"पहले तथ्य और मूल कारण (Root Cause) पहचानें; फिर सुधारात्मक कार्रवाई तय करें।"],
+["SOP और वास्तविक साइट प्रक्रिया में अंतर मिले तो क्या करना चाहिए?",["अपनी सुविधा से SOP बदल देना","अंतर को दर्ज कर Manager/प्राधिकृत व्यक्ति से अनुमोदित संशोधन लेना","पुरानी प्रक्रिया छिपाना","कर्मचारियों को अलग-अलग निर्देश देना"],1,"SOP में बदलाव केवल अधिकृत अनुमोदन और नियंत्रित संस्करण के माध्यम से होना चाहिए।"],
+["एक कर्मचारी की अनुपस्थिति से महत्वपूर्ण क्षेत्र की सफाई प्रभावित हो रही है। प्राथमिकता क्या होगी?",["क्षेत्र छोड़ देना","जोखिम और सेवा-स्तर के आधार पर manpower पुनः आवंटित कर सूचना देना","बिना प्रशिक्षण किसी को मशीन दे देना","रिकॉर्ड में कर्मचारी उपस्थित दिखाना"],1,"पहले महत्वपूर्ण कार्य और जोखिम के अनुसार ड्यूटी पुनः बांटें और बदलाव दर्ज करें।"],
+["Cleaning quality audit में बार-बार एक ही कमी मिलती है। सबसे प्रभावी कार्रवाई कौन-सी है?",["केवल चेतावनी देना","Root cause analysis, retraining, जिम्मेदारी और follow-up audit","स्कोर बदल देना","ऑडिट बंद कर देना"],1,"सुधार तभी टिकेगा जब कारण, प्रशिक्षण, जवाबदेही और पुनः निरीक्षण हों।"],
+["Chemical dilution chart पर 1:20 लिखा है। इसका सुरक्षित उपयोग कैसे सुनिश्चित करेंगे?",["अनुमान से ढक्कन भरना","उत्पाद लेबल/SDS और कंपनी निर्देश से अनुपात व इकाई की पुष्टि कर मापना","सभी केमिकल के लिए यही अनुपात रखना","अधिक असर के लिए concentrate बढ़ाना"],1,"अनुपात उत्पाद-विशिष्ट है; लेबल/SDS और अनुमोदित निर्देश ही मान्य हैं।"],
+["दो केमिकल की बोतलों पर लेबल नहीं है। Supervisor को क्या करना चाहिए?",["गंध से पहचान करना","इस्तेमाल रोककर अलग सुरक्षित रखना और अधिकृत प्रक्रिया से पहचान/निपटान कराना","किसी कर्मचारी से परीक्षण कराना","दोनों को मिलाकर देखना"],1,"अज्ञात केमिकल का उपयोग नहीं करना चाहिए; उसे सुरक्षित अलग कर रिपोर्ट करें।"],
+["SDS में आंखों के संपर्क पर प्राथमिक उपचार लिखा है। Supervisor की भूमिका क्या है?",["घटना को मामूली मानना","तुरंत SDS के निर्देश लागू कर eyewash/चिकित्सकीय सहायता और incident reporting सुनिश्चित करना","कर्मचारी को काम जारी रखने देना","केवल पानी की बोतल देना"],1,"तत्काल प्राथमिक उपचार, मेडिकल सहायता और घटना रिपोर्टिंग जरूरी हैं।"],
+["Chemical spill की मात्रा/प्रकृति अज्ञात है। सही निर्णय क्या है?",["सामान्य mop से साफ करना","क्षेत्र खाली/अलग कर लोगों को दूर रखें और प्रशिक्षित response team को बुलाएं","पानी डालकर drain में बहाना","बिना PPE पास जाना"],1,"अज्ञात spill को स्वयं साफ न करें; क्षेत्र सुरक्षित करें और प्रशिक्षित टीम बुलाएं।"],
+["किसी कर्मचारी ने bleach और acid cleaner मिला दिया। तत्काल प्राथमिकता क्या है?",["खुशबू से जांच करना","लोगों को दूर/evacuate कराना, fumes से बचना और emergency procedure लागू करना","मिश्रण में और पानी डालना","खिड़की के पास खड़े होकर साफ करना"],1,"मिश्रण से जहरीली गैस निकल सकती है; संपर्क से बचें और emergency response लें।"],
+["PPE चयन किस आधार पर होना चाहिए?",["कर्मचारी की पसंद","काम का जोखिम आकलन, SDS और site SOP","सिर्फ मौसम","एक ही PPE हर कार्य के लिए"],1,"PPE task-specific hazard assessment और SDS के अनुसार चुना जाता है।"],
+["Washroom और pantry के cleaning tools में रंग-कोडिंग का मुख्य उद्देश्य क्या है?",["दिखावट","Cross-contamination रोकना","स्टोर में जगह बचाना","काम तेज दिखाना"],1,"क्षेत्र-विशिष्ट उपकरणों से कीटाणु/गंदगी दूसरे क्षेत्रों में जाने से रुकती है।"],
+["High-touch points की सफाई में सबसे महत्वपूर्ण नियंत्रण क्या है?",["सिर्फ सूखा कपड़ा","निर्धारित frequency, सही disinfectant contact time और साफ कपड़ा","हर सतह पर एक ही गंदा कपड़ा","केवल खुशबू वाला उत्पाद"],1,"सही उत्पाद, सतह पर पर्याप्त wet contact time और तय frequency जरूरी हैं।"],
+["Disinfectant लगाने के तुरंत बाद पोंछ दिया गया जबकि label पर 5 मिनट contact time है। क्या कमी है?",["कोई कमी नहीं","निर्धारित contact time पूरा नहीं हुआ","ज्यादा पानी इस्तेमाल हुआ","सिर्फ मशीन की कमी"],1,"Label पर दिया wet contact time पूरा होना चाहिए।"],
+["एक क्षेत्र में सफाई के बाद दूसरे क्षेत्र में जाने से पहले कपड़े/मॉप का क्या करना चाहिए?",["बिना बदले जारी रखें","SOP के अनुसार बदलें/धोएं और disinfect करें","फर्श पर छोड़ दें","सिर्फ उल्टा कर लें"],1,"साफ और दूषित उपकरण अलग रखें; SOP के अनुसार कपड़ा/मॉप बदलें।"],
+["कार्पेट पर तरल spill हुआ है। सबसे सही शुरुआती प्रक्रिया क्या है?",["रगड़कर फैलाना","क्षेत्र सुरक्षित कर blot/extract प्रक्रिया और carpet SOP अपनाना","गरम पानी डालना","सूखने तक अनदेखा करना"],1,"रगड़ने से दाग फैलता है; spill को नियंत्रित कर निर्धारित extraction करें।"],
+["Wet floor sign कब हटाना उचित है?",["जैसे ही मॉपिंग खत्म हो","जब फर्श पूरी तरह सुरक्षित/सूखा हो और slip hazard न रहे","किसी के कहने पर","साइन की जगह कम हो"],1,"चेतावनी तब तक रहे जब तक फिसलने का खतरा समाप्त न हो।"],
+["किसी कर्मचारी ने बिना अनुमति electrical panel के पास पानी से सफाई शुरू की। आप क्या करेंगे?",["उसे जारी रखने दें","काम रोकें, क्षेत्र सुरक्षित करें और अधिकृत electrical/facility team से clearance लें","पानी कम कर दें","पैनल पर कपड़ा डाल दें"],1,"Electrical hazard के पास बिना अनुमति गीली सफाई न करें।"],
+["Vacuum cleaner से जलने की गंध और असामान्य आवाज आ रही है। सही कार्रवाई?",["काम पूरा होने तक चलाएं","तुरंत बंद/अनप्लग करें यदि सुरक्षित हो, tag/report करें और जांच तक उपयोग रोकें","मशीन पर पानी डालें","किसी दूसरे कर्मचारी को दे दें"],1,"खराब मशीन को isolate कर रिपोर्ट करें; जांच के बाद ही उपयोग हो।"],
+["Wet-and-dry vacuum में पानी उठाने से पहले क्या जांचना चाहिए?",["केवल रंग","मशीन wet pickup के लिए rated है, सही filter/accessories और SOP","केवल cord लंबाई","मशीन का वजन"],1,"गलत मशीन/फिल्टर से electric shock या equipment damage हो सकता है।"],
+["Extension cord में कट दिखे तो क्या करेंगे?",["टेप लगाकर इस्तेमाल जारी","उपयोग से हटाकर tag/report करें और अधिकृत replacement लें","फर्श के नीचे छिपाएं","गीले हाथ से जांचें"],1,"क्षतिग्रस्त electrical cord को सेवा से हटाना चाहिए।"],
+["Janitor room में chemical storage का सही तरीका क्या है?",["खाने के सामान के साथ","लेबल लगे बंद कंटेनर, compatible segregation, ventilation और access control","बिना ढक्कन खुले ड्रम","फर्श पर बिखरे कंटेनर"],1,"सुरक्षित स्टोरेज में labeling, segregation और नियंत्रित पहुंच जरूरी है।"],
+["First-in-first-out (FIFO) chemical stock में क्यों उपयोगी है?",["सबसे महंगा पहले देना","पुराने stock को पहले उपयोग कर expiry/wastage नियंत्रित करना","नया stock छिपाना","stock count हटाना"],1,"FIFO से पुराने उत्पाद पहले निकलते हैं और expiry का जोखिम घटता है।"],
+["Chemical inventory में expiry date निकल चुकी है। क्या करना चाहिए?",["कम मात्रा में उपयोग करें","उपयोग रोकें, अलग रखें और approved disposal/return process अपनाएं","लेबल बदल दें","दूसरे केमिकल में मिला दें"],1,"Expired chemical को उपयोग में न लें; निर्धारित disposal प्रक्रिया अपनाएं।"],
+["आपकी टीम में नया कर्मचारी chemical handling नहीं जानता। उसे क्या सौंपेंगे?",["सीधे chemical task","पहले induction, SOP/SDS briefing, competency check और supervision","सिर्फ बोतल दिखाना","दूसरे कर्मचारी से मौखिक कह देना"],1,"काम सौंपने से पहले प्रशिक्षण और क्षमता की पुष्टि जरूरी है।"],
+["Attendance sheet और actual manpower में अंतर है। Supervisor क्या करेगा?",["अनुमान से भरना","नाम/shift/स्थिति सत्यापित कर सही रिकॉर्ड और संबंधित अधिकारी को update करना","किसी और का नाम लिखना","अंतर अनदेखा करना"],1,"सटीक manpower record operational planning और accountability के लिए जरूरी है।"],
+["Shift handover में कौन-सी जानकारी अनिवार्य रूप से देनी चाहिए?",["केवल कुल staff","Pending issues, completed tasks, incidents, manpower और priority follow-ups","केवल छुट्टी सूची","कुछ भी नहीं"],1,"अगली shift को काम जारी रखने के लिए स्पष्ट और दर्ज handover चाहिए।"],
+["किसी शिकायत को बिना जांच resolved mark करना किस जोखिम को बढ़ाता है?",["उत्पादकता","Repeat complaint, गलत reporting और service failure","सुरक्षा बढ़ती है","कोई जोखिम नहीं"],1,"बिना verification closure से समस्या बनी रह सकती है और रिकॉर्ड अविश्वसनीय होता है।"],
+["Checklist पर कर्मचारी ने task tick किया लेकिन क्षेत्र गंदा है। Supervisor क्या करेगा?",["टिक को स्वीकार करें","वास्तविक निरीक्षण कर काम दोबारा करवाएं और checklist accuracy समझाएं","रिकॉर्ड मिटा दें","शिकायतकर्ता को दोष दें"],1,"Checklist वास्तविक स्थिति का प्रमाण हो; physical verification जरूरी है।"],
+["Audit score कम आया है। सुधार की प्रगति कैसे मापेंगे?",["सिर्फ मौखिक दावा","Action owner, due date, evidence और repeat audit से","केवल नया पोस्टर लगाकर","स्कोर छिपाकर"],1,"मापने योग्य action plan और verification से सुधार track होता है।"],
+["आपको एक साथ washroom overflow और meeting room setup request मिली। प्राथमिकता कैसे तय करेंगे?",["पहले आसान काम","स्वास्थ्य/सुरक्षा और business impact के आधार पर urgent response, फिर resources allocate","दोनों को छोड़ दें","केवल वरिष्ठ कर्मचारी का अनुरोध"],1,"Safety और hygiene critical issue पहले; फिर service priority के अनुसार कार्य।"],
+["कर्मचारी की productivity कम है। उचित supervisory approach क्या है?",["सार्वजनिक अपमान","काम के मानक/बाधा समझकर coaching, training और follow-up देना","बिना कारण दंड","रिकॉर्ड में अधिक काम दिखाना"],1,"निष्पक्ष coaching और कारण-आधारित सुधार बेहतर परिणाम देते हैं।"],
+["दो कर्मचारियों के बीच duty allocation को लेकर विवाद है। क्या करेंगे?",["एक पक्ष की बात मानेंगे","दोनों की बात सुनकर roster/SOP के आधार पर निष्पक्ष निर्णय और रिकॉर्ड","विवाद बढ़ने देंगे","ड्यूटी खाली छोड़ेंगे"],1,"तथ्य, नियम और निष्पक्ष संवाद से विवाद सुलझाएं।"],
+["किसी कर्मचारी को चोट लगी लेकिन वह काम जारी रखना चाहता है। Supervisor क्या करेगा?",["काम जारी रखने दें","काम रोककर first aid/medical assessment, incident report और safe return सुनिश्चित करें","घटना छिपाएं","केवल attendance mark करें"],1,"चोट का उचित आकलन और रिपोर्टिंग कर्मचारी की सुरक्षा के लिए जरूरी है।"],
+["Near miss की रिपोर्ट क्यों करनी चाहिए?",["क्योंकि केवल चोट मायने रखती है","भविष्य की दुर्घटना रोकने के लिए hazard और control gap पहचानने हेतु","सिर्फ penalty के लिए","रिपोर्टिंग जरूरी नहीं"],1,"Near miss से बिना चोट के भी जोखिम पहचानकर preventive action लिया जा सकता है।"],
+["Fire alarm बजने पर housekeeping team की सही भूमिका क्या है?",["लिफ्ट से बाहर निकलें","स्थानीय emergency plan मानें, सुरक्षित evacuation route लें और assembly point पर report करें","सामान लेने वापस जाएं","अलार्म बंद करें"],1,"Emergency plan और सुरक्षित evacuation का पालन करें; lift का उपयोग न करें।"],
+["Emergency exit के सामने trolley रखी है। Supervisor की कार्रवाई?",["बाद में हटाएं","तुरंत रास्ता खाली कराएं और obstruction दोबारा न हो इसकी जांच करें","trolley पर sign लगा दें","exit बंद कर दें"],1,"Emergency route हमेशा unobstructed रहना चाहिए।"],
+["6S में Standardize का उद्देश्य क्या है?",["हर कर्मचारी अलग तरीका अपनाए","सर्वोत्तम कार्य पद्धति को समान मानक, visual control और checklist में बनाए रखना","सिर्फ सामान फेंकना","केवल सफाई करना"],1,"Standardize से अच्छे अभ्यास लगातार और समान रूप से लागू होते हैं।"],
+["6S में Sustain कमजोर है। कौन-सा उपाय सबसे उपयोगी है?",["एक बार अभियान चलाना","नियमित audit, ownership, coaching और review routine बनाना","केवल फोटो लेना","जिम्मेदारी हटाना"],1,"Sustain के लिए निरंतर समीक्षा और जिम्मेदारी जरूरी है।"],
+["एक floor पर cleaning frequency तय करते समय किन बातों पर विचार होगा?",["सिर्फ सुविधा","Footfall, usage, risk, client requirement और hygiene standard","केवल floor size","कर्मचारी की पसंद"],1,"Frequency जोखिम और उपयोग के अनुसार तय की जाती है।"],
+["Washroom consumable stock बार-बार खत्म होता है। बेहतर नियंत्रण?",["ज्यादा stock खुले में रखना","Usage trend, par level, refill schedule और stock log लागू करना","कोई रिकॉर्ड न रखना","केवल शिकायत आने पर refill"],1,"Par level और usage tracking से stockout कम होता है।"],
+["किसी ग्राहक ने सफाई पूरी होने का दावा किया, लेकिन verification नहीं हुआ। सही कदम?",["बिना जांच complete बताएं","Physical inspection/approved evidence के बाद ही closure दें","रिपोर्ट बंद करें","जिम्मेदारी दूसरे पर डालें"],1,"काम का closure सत्यापन के बाद होना चाहिए।"],
+["Cleaning chemical की नई brand supply आई है। सीधे इस्तेमाल क्यों नहीं करना चाहिए?",["रंग अलग है","Product approval, SDS, compatibility, dilution और staff training verify करना जरूरी है","पुराना stock खत्म करना जरूरी नहीं","सभी brands समान हैं"],1,"नई सामग्री को approved list और safety review के बाद ही लागू करें।"],
+["Stone/marble floor पर acidic cleaner उपयोग करने का जोखिम क्या है?",["कोई जोखिम नहीं","Surface etching/damage और slip/chemical hazard","फर्श मजबूत होगा","केवल रंग बदलेगा"],1,"Acid-sensitive surfaces पर गलत chemical स्थायी नुकसान कर सकता है।"],
+["Polishing/buffing से पहले सबसे जरूरी तैयारी क्या है?",["लोगों के बीच मशीन चलाना","Area barricade/signage, सही pad/chemical, PPE और machine inspection","केवल plug लगाना","गीले हाथ से मशीन पकड़ना"],1,"काम शुरू करने से पहले क्षेत्र, उपकरण और PPE सुरक्षित करें।"],
+["Restroom odor complaint को केवल fragrance spray से क्यों नहीं सुलझाना चाहिए?",["Spray महंगा है","Odor source जैसे drain, trap, waste या hidden soil की जांच जरूरी है","Fragrance हमेशा हानिकारक है","सिर्फ fan बंद करना चाहिए"],1,"गंध के मूल स्रोत का समाधान करें; masking पर्याप्त नहीं है।"],
+["Pest sighting मिलने पर housekeeping supervisor क्या करेगा?",["खुद pesticide छिड़केगा","स्थान/प्रमाण दर्ज कर facility/pest-control team को सूचित और follow-up करेगा","कीट को छिपाएगा","खाने के पास chemical रखेगा"],1,"Pest control अधिकृत टीम और सुरक्षित प्रक्रिया से होना चाहिए।"],
+["किसी कर्मचारी ने ग्राहक की निजी वस्तु को नुकसान पहुंचाया। उचित प्रक्रिया?",["छिपा दें","तुरंत सूचना, तथ्यात्मक incident report और निर्धारित escalation/follow-up","कर्मचारी से रिकॉर्ड बदलवाएं","ग्राहक को दोष दें"],1,"पारदर्शी रिपोर्टिंग और तय escalation से समस्या का समाधान होता है।"],
+["Supervisor के लिए KPI का सही उपयोग क्या है?",["केवल दबाव बनाने के लिए","Quality, complaint closure, attendance, safety और productivity trends सुधारने के लिए","कर्मचारी छांटने के लिए बिना प्रमाण","डेटा हटाने के लिए"],1,"KPI trend से संसाधन और सुधार निर्णय बेहतर होते हैं।"],
+["यदि client instruction और safety SOP में टकराव हो तो क्या प्राथमिकता होगी?",["Client instruction हर हाल में","Safety requirement का पालन कर तुरंत authorized management से clarification लेना","कर्मचारी से जोखिम लेने को कहना","बिना बताए काम रोककर चले जाना"],1,"सुरक्षा से समझौता नहीं; conflict को तत्काल अधिकृत स्तर पर escalate करें।"],
+["किसी task को outsource/vendor team कर रही है। Supervisor को क्या verify करना चाहिए?",["सिर्फ vendor की उपस्थिति","Scope, trained personnel, PPE, permit/authorization और completed work quality","केवल invoice","किसी जांच की जरूरत नहीं"],1,"Vendor work में scope, authorization, safety और quality verification जरूरी हैं।"],
+["Daily deployment plan बनाते समय सबसे अच्छा तरीका क्या है?",["हर दिन पुराने roster की copy","Area workload, skill, attendance, shift overlap और priority के आधार पर allocation","सिर्फ seniority","बिना नाम task देना"],1,"Deployment वास्तविक workload और competency के अनुसार होना चाहिए।"],
+["एक कर्मचारी लगातार PPE नहीं पहनता। Supervisor का उचित कदम?",["अनदेखा करें","काम रोककर जोखिम समझाएं, सही PPE उपलब्धता जांचें, coaching और policy अनुसार escalation करें","उसे बिना PPE काम दें","PPE record में tick कर दें"],1,"PPE compliance में उपलब्धता, प्रशिक्षण और जवाबदेही तीनों जरूरी हैं।"],
+["आपको पता चला कि incident register में समय गलत दर्ज है। क्या करेंगे?",["जैसा है रहने दें","सत्यापित तथ्य के आधार पर traceable correction कर reporting chain को सूचित करें","पुराना पन्ना फाड़ दें","दूसरे incident में बदल दें"],1,"Records में सुधार पारदर्शी और traceable होना चाहिए; रिकॉर्ड नष्ट न करें।"],
+["एक क्षेत्र की सफाई पूरी है लेकिन आसपास barricade हटाया नहीं गया। Closure से पहले क्या जरूरी है?",["सीधे handover","सुरक्षा जांच, खतरा खत्म होने की पुष्टि और फिर barricade हटाना","किसी को हटाने दें","बिना जांच छोड़ दें"],1,"Area सुरक्षित होने की पुष्टि के बाद ही restriction हटाएं।"],
+["Supervisor briefing का प्रभाव कैसे सुनिश्चित करेंगे?",["केवल attendance signature","स्पष्ट demonstration, कर्मचारी से समझ दोहरवाना और मौके पर competency check","लंबा भाषण","सिर्फ WhatsApp message"],1,"Teach-back और practical observation से समझ की पुष्टि होती है।"],
+["किसी कर्मचारी ने गलती से confidential office document कचरे में डाल दिया। क्या करेंगे?",["दस्तावेज की फोटो group में भेजें","Document/security protocol के अनुसार access रोककर तुरंत authorized contact को सूचित करें","कचरा सामान्य bin में मिला दें","बिना अनुमति दस्तावेज पढ़ें"],1,"Confidential material को सुरक्षित रखें और संबंधित अधिकृत टीम को सूचित करें।"]
+].map((x,i)=>{const shift=i%4;const o=x[1].map((_,j)=>x[1][(j+shift)%4]);return {q:x[0],o,a:(x[2]-shift+4)%4,why:x[3]};});
+let questions=staffQuestions,current=0,answers={},employee={},finalText="",locked={};
+function startTest(){
+ const name=document.getElementById('name').value.trim(),role=document.getElementById('role').value;
+ if(!name||!role){alert("कृपया अपना नाम और भूमिका भरें।");return}
+ employee={name,emp:document.getElementById('emp').value.trim()||"नहीं दिया",role,shift:document.getElementById('shift').value||"नहीं चुनी"};
+ questions=role==='HK Supervisor'?supervisorQuestions:staffQuestions;
+ current=0;answers={};locked={};
+ document.getElementById('intro').classList.add('hide');document.getElementById('quiz').classList.remove('hide');render();
+}
+function isCorrect(q,a){return q.multi?Array.isArray(a)&&a.length===q.a.length&&q.a.every(x=>a.includes(x)):a===q.a}
+function isCorrectOption(q,i){return q.multi?q.a.includes(i):i===q.a}
+function render(){
+ const q=questions[current],saved=answers[current],isLocked=!!locked[current];
+ document.getElementById('counter').textContent=`सवाल ${current+1} / ${questions.length}`;
+ document.getElementById('answered').textContent=`${Object.keys(answers).length} जवाब दिए`;
+ document.getElementById('bar').style.width=`${(current+1)/questions.length*100}%`;
+ let h=`<div class="question">${current+1}. ${q.q}</div>`;
+ if(q.multi)h+='<p class="small">एक से अधिक सही विकल्प चुनें। सभी चुनने के बाद “जवाब जांचें” दबाएं।</p>';
+ q.o.forEach((o,i)=>{
+  let checked=q.multi?(saved||[]).includes(i):saved===i;
+  let cls=isLocked&&isCorrectOption(q,i)?' correct':isLocked&&checked&&!isCorrectOption(q,i)?' wrong':'';
+  let tick=isLocked&&isCorrectOption(q,i)?'<span class="tick">✓</span>':'';
+  h+=`<label class="opt${cls}"><input type="${q.multi?'checkbox':'radio'}" name="answer" value="${i}" ${checked?'checked':''} ${isLocked?'disabled':''} onchange="selectAnswer(${i},${q.multi})"><span>${String.fromCharCode(65+i)}. ${o}</span>${tick}</label>`;
+ });
+ if(q.multi&&!isLocked)h+='<button class="secondary" style="width:100%" onclick="checkMulti()">जवाब जांचें</button>';
+ document.getElementById('questionArea').innerHTML=h;
+ let fb='';
+ if(isLocked){let ok=isCorrect(q,saved);fb=`<div class="feedback ${ok?'':'bad'}">${ok?'सही जवाब! ✓':'गलत जवाब। सही विकल्प हरे टिक (✓) से दिखाया गया है।'}<br>${q.why}</div>`;}
+ document.getElementById('feedbackArea').innerHTML=fb;
+ document.getElementById('prev').disabled=current===0;
+ document.getElementById('next').classList.toggle('hide',current===questions.length-1);
+ document.getElementById('finish').classList.toggle('hide',current!==questions.length-1);
+ document.getElementById('finish').textContent='टेस्ट जमा करें';
+}
+function selectAnswer(i,multi){
+ if(locked[current])return;
+ if(multi){let arr=answers[current]||[];answers[current]=arr.includes(i)?arr.filter(x=>x!==i):[...arr,i];document.getElementById('answered').textContent=`${Object.keys(answers).length} जवाब दिए`;}
+ else {answers[current]=i;locked[current]=true;render();}
+}
+function checkMulti(){if(!answers[current]||!answers[current].length){alert('कृपया विकल्प चुनें।');return}locked[current]=true;render();}
+function move(d){if(!locked[current]){let q=questions[current];if(!q.multi&&answers[current]!==undefined)locked[current]=true;}current=Math.max(0,Math.min(questions.length-1,current+d));render()}
+function finishTest(){
+ if(Object.keys(answers).length!==questions.length){alert("कृपया सभी सवालों के जवाब दें।");return}
+ let correct=0;questions.forEach((q,i)=>{if(isCorrect(q,answers[i]))correct++});
+ let pct=Math.round(correct/questions.length*100),pass=pct>=70;
+ document.getElementById('quiz').classList.add('hide');document.getElementById('result').classList.remove('hide');
+ document.getElementById('score').textContent=pct+"%";
+ document.getElementById('status').textContent=pass?"PASS – पास":"NEEDS IMPROVEMENT – सुधार जरूरी";
+ document.getElementById('status').className=pass?"status":"status fail";
+ document.getElementById('details').innerHTML=`<b>नाम:</b> ${escapeHTML(employee.name)}<br><b>Employee ID:</b> ${escapeHTML(employee.emp)}<br><b>भूमिका:</b> ${escapeHTML(employee.role)}<br><b>Shift:</b> ${escapeHTML(employee.shift)}<br><b>कुल सवाल:</b> ${questions.length}<br><b>सही जवाब:</b> ${correct}<br><b>गलत जवाब:</b> ${questions.length-correct}<br><b>पासिंग मार्क्स:</b> 70%`;
+ finalText=`KAPSTON HOUSEKEEPING TRAINING TEST RESULT\nName: ${employee.name}\nEmployee ID: ${employee.emp}\nRole: ${employee.role}\nShift: ${employee.shift}\nScore: ${correct}/${questions.length} (${pct}%)\nResult: ${pass?'PASS':'NEEDS IMPROVEMENT'}`;
+}
+function shareResult(){const url="https://wa.me/?text="+encodeURIComponent(finalText);window.open(url,"_blank");}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+</script>
